@@ -1,0 +1,4 @@
+interface:
+  display_name: "BUÜ Bitirme Projesi Yazım İlkeleri"
+  short_description: "BUÜ raporunu bölümün yazım kurallarına göre denetle"
+  default_prompt: "$buu-bitirme-yazim ile bölümümü belirle ve raporumu ilgili kılavuz ve eklerine göre denetle."
