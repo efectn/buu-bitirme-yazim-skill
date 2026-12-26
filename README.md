@@ -37,9 +37,23 @@ Bölüm seçildikten sonra skill ilgili Markdown kontrol listesini okur ve öğr
 
 ## Kurulum
 
-> **Önemli klasör adı notu:** Depo adı `buu-bitirme-yazim-skill` olsa da kurulum dizinindeki klasör adı [SKILL.md](SKILL.md) içindeki `name` alanıyla birebir eşleşecek şekilde **`buu-bitirme-yazim`** olmalıdır. OpenCode ve `agentskills.io` standardını katı uygulayan araçlar klasör adı eşleşmezse skill'i yüklemez.
+### Tek komutla hızlı kurulum (`npx skills`)
 
-### Ortak kurulum (tüm projeler için)
+Node.js yüklüyse [skills](https://skills.sh) aracıyla sisteminizdeki ajanları (**Antigravity, Claude Code, OpenCode, Gemini CLI, Codex** vb.) otomatik algılatıp hedef klasör adını (`buu-bitirme-yazim`) kendisi ayarlayacak şekilde tek komutla kurabilirsiniz:
+
+```sh
+# Tüm projelerde kullanmak için (kullanıcı bazında)
+npx skills add efectn/buu-bitirme-yazim-skill -g
+
+# Yalnız bulunduğunuz rapor projesine kurmak için
+npx skills add efectn/buu-bitirme-yazim-skill
+```
+
+Güncellemek için `npx skills update` çalıştırabilirsiniz.
+
+### Git ile ortak kurulum (tüm projeler için)
+
+> **Önemli klasör adı notu:** Elle (Git veya ZIP ile) kurarken hedef klasör adı, depo adı `buu-bitirme-yazim-skill` olsa bile [SKILL.md](SKILL.md) içindeki `name` alanıyla birebir eşleşecek şekilde **`buu-bitirme-yazim`** olmalıdır. OpenCode ve `agentskills.io` standardını katı uygulayan araçlar klasör adı eşleşmezse skill'i yüklemez.
 
 `~/.agents/skills/` dizinini **Antigravity, OpenCode, Gemini CLI ve Codex** ortak tarar. Rapor klasörünüzde iç içe Git deposu oluşturmamak için kullanıcı hesabınıza tek kurulum yapabilirsiniz:
 
@@ -51,12 +65,6 @@ git clone https://github.com/efectn/buu-bitirme-yazim-skill.git ~/.agents/skills
 
 ```sh
 mkdir -p ~/.claude/skills && ln -s ~/.agents/skills/buu-bitirme-yazim ~/.claude/skills/buu-bitirme-yazim
-```
-
-Node.js yüklüyse çoklu ajan kurulum aracını da kullanabilirsiniz (`-g` tüm projeler için kurar):
-
-```sh
-npx skills add efectn/buu-bitirme-yazim-skill -g
 ```
 
 ### Git ile proje bazında
